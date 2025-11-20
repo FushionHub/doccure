@@ -1,0 +1,54 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+
+    # Rewrite Rules - All pages map to .php files
+    
+    RewriteRule    ^index/?$    index.php    [NC,L]
+    RewriteRule    ^404/?$    404.php    [NC,L]
+    RewriteRule    ^403/?$    403.php    [NC,L]
+    RewriteRule    ^419/?$    419.php    [NC,L]
+    RewriteRule    ^500/?$    500.php    [NC,L]
+    RewriteRule    ^booking/?$    booking.php    [NC,L]
+    RewriteRule    ^appointments/?$    appointments.php    [NC,L]
+    RewriteRule    ^doctor-profile/?$    doctor-profile.php    [NC,L]
+    RewriteRule    ^doctor-register/?$    doctor-register.php    [NC,L]
+    RewriteRule    ^doctor-dashboard/?$    doctor-dashboard.php    [NC,L]
+    RewriteRule    ^doctor-change-password/?$    doctor-change-password.php    [NC,L]
+    RewriteRule    ^patient-profile/?$    patient-profile.php    [NC,L]
+    RewriteRule    ^patient-dashboard/?$    patient-dashboard.php    [NC,L]
+    RewriteRule    ^profile-settings/?$    profile-settings.php    [NC,L]
+    RewriteRule    ^change-password/?$    change-password.php    [NC,L]
+    RewriteRule    ^login/?$    login.php    [NC,L]
+    RewriteRule    ^register/?$    register.php    [NC,L]
+    RewriteRule    ^forgot-password/?$    forgot-password.php    [NC,L]
+    RewriteRule    ^chat/?$    chat.php    [NC,L]
+    RewriteRule    ^chat-doctor/?$    chat-doctor.php    [NC,L]
+    RewriteRule    ^add-prescription/?$    add-prescription.php    [NC,L]
+    RewriteRule    ^edit-prescription/?$    edit-prescription.php    [NC,L]
+    RewriteRule    ^add-billing/?$    add-billing.php    [NC,L]
+    RewriteRule    ^edit-billing/?$    edit-billing.php    [NC,L]
+    RewriteRule    ^checkout/?$    checkout.php    [NC,L]
+    RewriteRule    ^booking-success/?$    booking-success.php    [NC,L]
+    RewriteRule    ^calendar/?$    calendar.php    [NC,L]
+    RewriteRule    ^search/?$    search.php    [NC,L]
+    RewriteRule    ^privacy-policy/?$    privacy-policy.php    [NC,L]
+    RewriteRule    ^term-condition/?$    term-condition.php    [NC,L]
+    
+</IfModule>

@@ -1,0 +1,51 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+
+    # Rewrite Rules - All admin pages map to .php files
+    
+    RewriteRule    ^index/?$    index.php    [NC,L]
+    RewriteRule    ^blank-page/?$    blank-page.php    [NC,L]
+    RewriteRule    ^components/?$    components.php    [NC,L]
+    RewriteRule    ^data-tables/?$    data-tables.php    [NC,L]
+    RewriteRule    ^doctor-list/?$    doctor-list.php    [NC,L]
+    RewriteRule    ^patient-list/?$    patient-list.php    [NC,L]
+    RewriteRule    ^appointment-list/?$    appointment-list.php    [NC,L]
+    RewriteRule    ^specialities/?$    specialities.php    [NC,L]
+    RewriteRule    ^reviews/?$    reviews.php    [NC,L]
+    RewriteRule    ^invoice/?$    invoice.php    [NC,L]
+    RewriteRule    ^invoice-report/?$    invoice-report.php    [NC,L]
+    RewriteRule    ^transactions-list/?$    transactions-list.php    [NC,L]
+    RewriteRule    ^tables-basic/?$    tables-basic.php    [NC,L]
+    RewriteRule    ^profile/?$    profile.php    [NC,L]
+    RewriteRule    ^settings/?$    settings.php    [NC,L]
+    RewriteRule    ^login/?$    login.php    [NC,L]
+    RewriteRule    ^register/?$    register.php    [NC,L]
+    RewriteRule    ^forgot-password/?$    forgot-password.php    [NC,L]
+    RewriteRule    ^lock-screen/?$    lock-screen.php    [NC,L]
+    RewriteRule    ^error-404/?$    error-404.php    [NC,L]
+    RewriteRule    ^error-500/?$    error-500.php    [NC,L]
+    RewriteRule    ^form-basic-inputs/?$    form-basic-inputs.php    [NC,L]
+    RewriteRule    ^form-horizontal/?$    form-horizontal.php    [NC,L]
+    RewriteRule    ^form-vertical/?$    form-vertical.php    [NC,L]
+    RewriteRule    ^form-input-groups/?$    form-input-groups.php    [NC,L]
+    RewriteRule    ^form-validation/?$    form-validation.php    [NC,L]
+    RewriteRule    ^form-mask/?$    form-mask.php    [NC,L]
+    
+</IfModule>
