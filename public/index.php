@@ -1,21 +1,25 @@
 <?php
-// Front controller for refactor scaffold
-require_once __DIR__ . '/../src/Bootstrap.php';
 
-use App\Router;
+require_once __DIR__ . '/../vendor/autoload.php';
 
+use Dotenv\Dotenv;
+use App\Core\Router;
+
+// Load environment variables
+$dotenv = Dotenv::createImmutable(__DIR__ . '/../');
+$dotenv->load();
+
+// Initialize Router
 $router = new Router();
 
-// Basic routes (can be extended)
-$router->get('/login', function () {
-    include __DIR__ . '/../login.php';
-});
+// Initialize Eloquent ORM
+\App\Core\Eloquent::init();
 
-$router->post('/login', function () {
-    include __DIR__ . '/../login.php';
-});
+// Run Database Migrations (Dev Mode)
+\App\Core\DatabaseSetup::run();
 
-// Dispatch - this will fallback to including php files at project root
-$router->dispatch();
 
-?>
+// Load Routes
+require_once __DIR__ . '/../routes/web.php';
+
+// Resolve Route
