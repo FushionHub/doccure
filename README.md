@@ -1,14 +1,14 @@
-# Doccure - Complete Enterprise Medical Platform v4.0
+# Doccure - Complete Enterprise Medical Platform v5.0
 
 ## 🚀 Project Overview
-Doccure is the most comprehensive AI-augmented healthcare platform with Laravel-compatible architecture, featuring patient timeline monitoring, daily email notifications, AI blog generation, voice-first interface, and complete enterprise medical services.
+Doccure is the most comprehensive AI-augmented healthcare platform with standard PHP/MySQLi architecture, featuring patient timeline monitoring, daily email notifications, AI blog generation, voice-first interface, pregnancy AI assistant, and complete enterprise medical services.
 
 ## 🛠 Tech Stack
-- **Backend**: PHP 8.0+ (MVC + Eloquent ORM - Laravel Compatible)
+- **Backend**: PHP 8.0+ (Standard PHP with MySQLi)
 - **Frontend**: HTML5, CSS3, JavaScript (jQuery, Bootstrap)
-- **Database**: MySQL 8.0+
+- **Database**: MySQL 8.0+ (MySQLi)
 - **AI Integration**: Google Vertex AI, Gemini, Whisper.js, ElevenLabs, Grok
-- **Authentication**: OAuth 2.0 (Google, LinkedIn, Apple, GitHub)
+- **Authentication**: OAuth 2.0 (Google, LinkedIn, Apple, Microsoft, GitHub)
 - **Payments**: Paystack, Flutterwave (NGN/USD)
 - **Real-time**: WebRTC (P2P Voice/Video Calls)
 - **Voice**: Speech Recognition & Synthesis (Web Speech API)
@@ -17,6 +17,54 @@ Doccure is the most comprehensive AI-augmented healthcare platform with Laravel-
 - **Rate Limiting**: Per-user request limits
 - **Device Management**: Multi-device login (up to 5 devices)
 - **Email**: Automated daily summaries
+
+## 📋 Installation
+
+### Prerequisites
+- XAMPP (or any PHP 8.0+ with MySQL)
+- Composer
+
+### Setup Steps
+
+1. **Clone/Extract to XAMPP htdocs**
+   ```bash
+   # Place in c:\xampp\htdocs\doccure
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   cd c:\xampp\htdocs\doccure
+   composer install
+   ```
+
+3. **Configure Environment**
+   - Copy `.env.example` to `.env`
+   - Update database credentials:
+     ```env
+     DB_HOST=localhost
+     DB_NAME=doccure
+     DB_USER=root
+     DB_PASS=
+     DB_PORT=3306
+     ```
+
+4. **Import Database**
+   ```bash
+   # Start XAMPP MySQL
+   # Import db.sql via phpMyAdmin or command line
+   mysql -u root -p doccure < db.sql
+   ```
+
+5. **Access Application**
+   ```
+   http://localhost/doccure
+   ```
+
+## 🌐 URL Structure
+- **Home**: `http://localhost/doccure/index.php`
+- **Pregnancy Care**: `http://localhost/doccure/pregnancy.php`
+- **Admin**: `http://localhost/doccure/admin/index.php`
+- **API Endpoints**: `http://localhost/doccure/pregnancy_api.php`
 
 ## 🎯 Complete Feature List
 
@@ -59,6 +107,7 @@ Doccure is the most comprehensive AI-augmented healthcare platform with Laravel-
 🆕 **Voice Notes** - Record audio messages  
 🆕 **Voice Commands** - Navigate app with voice  
 🆕 **Speech Synthesis** - AI speaks responses  
+🆕 **Pregnancy AI Assistant** - Week-by-week guide & AI chat
 
 ## 📊 Patient Timeline Features
 
@@ -271,7 +320,9 @@ MIT License
 
 **Built with ❤️ for the future of healthcare**
 
-**Version**: 4.0.0  
+**Version**: 5.0.0  
 **Last Updated**: November 2025  
-**Laravel Compatible**: Yes (70%)  
-**Voice-Enabled**: Yes (100%)
+**Architecture**: Standard PHP + MySQLi + AJAX  
+**Laravel Compatible**: No (Converted to standard PHP)  
+**Voice-Enabled**: Yes (100%)  
+**Pregnancy AI**: Yes (NEW)

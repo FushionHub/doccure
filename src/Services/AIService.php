@@ -223,4 +223,52 @@ class AIService
             'prompt' => $imagePrompt
         ];
     }
+
+    public function pregnancyAssistant($message, $week = null)
+    {
+        // AI Assistant for Pregnancy
+        $message = strtolower($message);
+        
+        // Week-by-week advice
+        if ($week) {
+            $weekData = [
+                '1-4' => "You are in the early stages! Focus on taking prenatal vitamins, especially folic acid. Avoid alcohol and smoking.",
+                '5-8' => "Your baby's heart is beating! You might experience morning sickness. Eat small, frequent meals.",
+                '9-12' => "The critical development period is ending. You might have your first ultrasound soon.",
+                '13-16' => "Welcome to the second trimester! Energy levels usually improve. It's a good time for gentle exercise.",
+                '17-20' => "You might feel the baby move (quickening). The anatomy scan usually happens around week 20.",
+                '21-24' => "The baby can hear sounds now. Talk or sing to your bump!",
+                '25-28' => "Third trimester is approaching. Glucose screening usually happens now.",
+                '29-32' => "Baby is gaining weight rapidly. You might feel more back pain or heartburn.",
+                '33-36' => "Pack your hospital bag! The baby is practicing breathing movements.",
+                '37-40' => "Full term! Watch for signs of labor like contractions or water breaking."
+            ];
+
+            foreach ($weekData as $range => $advice) {
+                [$start, $end] = explode('-', $range);
+                if ($week >= $start && $week <= $end) {
+                    return "Week $week: $advice";
+                }
+            }
+            return "Congratulations on your pregnancy! Please consult your doctor for specific advice for week $week.";
+        }
+
+        // General Q&A
+        $keywords = [
+            'diet' => "Eat a balanced diet with plenty of fruits, vegetables, and protein. Avoid raw fish, unpasteurized dairy, and high-mercury fish.",
+            'pain' => "Mild cramping is normal, but severe pain should be checked. Round ligament pain is common in the second trimester.",
+            'nausea' => "Morning sickness is common. Ginger, crackers, and staying hydrated can help. If severe, consult your doctor.",
+            'exercise' => "Walking, swimming, and prenatal yoga are generally safe. Avoid high-impact sports or activities with fall risk.",
+            'sleep' => "Sleep on your side (preferably left) as your belly grows. Use pillows for support.",
+            'labor' => "Signs of labor include regular contractions, water breaking, and losing the mucus plug."
+        ];
+
+        foreach ($keywords as $key => $response) {
+            if (stripos($message, $key) !== false) {
+                return $response;
+            }
+        }
+
+        return "I'm your pregnancy assistant. I can help with week-by-week advice, diet tips, and common symptoms. How can I help you today?";
+    }
 }
