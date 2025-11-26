@@ -1,4 +1,5 @@
 <?php
+@define('APP_URL', 'http://localhost/doccure/');
 if (file_exists(__DIR__ . '/../config.php')) {
     require_once __DIR__ . '/../config.php';
 }
