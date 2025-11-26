@@ -1,18 +1,16 @@
 <?php
-require_once __DIR__ . '/src/Bootstrap.php';
-// clear session and redirect
-$_SESSION = [];
-if (ini_get("session.use_cookies")) {
-    $params = session_get_cookie_params();
-    setcookie(
-        session_name(),
-        '',
-        time() - 42000,
-        $params['path'],
-        $params['domain'],
-        $params['secure'],
-        $params['httponly']
-    );
+// User Logout
+require_once __DIR__ . '/config.php';
+
+// Log activity before destroying session
+if (is_logged_in()) {
+    $log_sql = "INSERT INTO activity_log (user_id, action, ip_address) VALUES (?, 'user_logout', ?)";
+    db_insert($log_sql, [$_SESSION['user_id'], $_SERVER['REMOTE_ADDR'] ?? 'unknown'], 'is');
 }
+
+// Destroy session
+session_unset();
 session_destroy();
-redirect('index.php');
+
+// Redirect to login
+redirect(APP_URL . '/login.php');

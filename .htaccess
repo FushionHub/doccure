@@ -1,54 +1,197 @@
+# Doccure .htaccess Configuration
+# Version: 5.0
+# Purpose: URL rewriting, error handling, security, and performance optimization
+
+# Enable Rewrite Engine
 <IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
-
     RewriteEngine On
-
-    # Handle Authorization Header
-    RewriteCond %{HTTP:Authorization} .
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-
-    # Redirect Trailing Slashes If Not A Folder...
+    RewriteBase /doccure/
+    
+    # Force HTTPS (uncomment for production)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Remove www (uncomment if needed)
+    # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    # RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+    
+    # Remove trailing slashes
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
-
-    # Send Requests To Front Controller...
+    RewriteRule ^ %1 [R=301,L]
+    
+    # Prevent access to hidden files
+    RewriteCond %{SCRIPT_FILENAME} -d [OR]
+    RewriteCond %{SCRIPT_FILENAME} -f
+    RewriteRule "(^|/)\." - [F]
+    
+    # Block access to sensitive files
+    RewriteRule ^\.env$ - [F,L]
+    RewriteRule ^config\.php$ - [F,L]
+    RewriteRule ^composer\.(json|lock)$ - [F,L]
+    
+    # API Routes
+    RewriteRule ^api/v1/?$ api/v1/index.php [L,QSA]
+    RewriteRule ^api/v1/(.*)$ api/v1/index.php?endpoint=$1 [L,QSA]
+    
+    # Clean URLs - Remove .php extension
     RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L]
+    
+    # Admin Routes
+    RewriteRule ^admin/?$ admin/dashboard.php [L]
+    RewriteRule ^admin/login/?$ admin/login.php [L]
+    RewriteRule ^admin/logout/?$ admin/logout.php [L]
+    
+    # Developer Routes
+    RewriteRule ^developer/?$ developer/console.php [L]
+    RewriteRule ^developer/console/?$ developer/console.php [L]
+    
+    # AI Routes
+    RewriteRule ^ai/xray/?$ ai-xray.php [L]
+    RewriteRule ^ai/thermal/?$ ai-thermal.php [L]
+    RewriteRule ^ai/dental/?$ ai-dental.php [L]
+    
+    # User Routes
+    RewriteRule ^login/?$ login.php [L]
+    RewriteRule ^register/?$ register.php [L]
+    RewriteRule ^logout/?$ logout.php [L]
+    
+    # Dashboard Routes
+    RewriteRule ^dashboard/?$ patient-dashboard.php [L]
+    RewriteRule ^doctor/dashboard/?$ doctor-dashboard.php [L]
+    RewriteRule ^patient/dashboard/?$ patient-dashboard.php [L]
+    
+    # Pharmacy Routes
+    RewriteRule ^pharmacy/?$ pharmacy.php [L]
+    RewriteRule ^cart/?$ cart.php [L]
+    RewriteRule ^wishlist/?$ wishlist.php [L]
+    RewriteRule ^orders/?$ orders.php [L]
+    
+    # If file doesn't exist, check if it exists with .php
     RewriteCond %{REQUEST_FILENAME} !-f
-
-    # Rewrite Rules - All pages map to .php files
-    
-    RewriteRule    ^index/?$    index.php    [NC,L]
-    RewriteRule    ^404/?$    404.php    [NC,L]
-    RewriteRule    ^403/?$    403.php    [NC,L]
-    RewriteRule    ^419/?$    419.php    [NC,L]
-    RewriteRule    ^500/?$    500.php    [NC,L]
-    RewriteRule    ^booking/?$    booking.php    [NC,L]
-    RewriteRule    ^appointments/?$    appointments.php    [NC,L]
-    RewriteRule    ^doctor-profile/?$    doctor-profile.php    [NC,L]
-    RewriteRule    ^doctor-register/?$    doctor-register.php    [NC,L]
-    RewriteRule    ^doctor-dashboard/?$    doctor-dashboard.php    [NC,L]
-    RewriteRule    ^doctor-change-password/?$    doctor-change-password.php    [NC,L]
-    RewriteRule    ^patient-profile/?$    patient-profile.php    [NC,L]
-    RewriteRule    ^patient-dashboard/?$    patient-dashboard.php    [NC,L]
-    RewriteRule    ^profile-settings/?$    profile-settings.php    [NC,L]
-    RewriteRule    ^change-password/?$    change-password.php    [NC,L]
-    RewriteRule    ^login/?$    login.php    [NC,L]
-    RewriteRule    ^register/?$    register.php    [NC,L]
-    RewriteRule    ^forgot-password/?$    forgot-password.php    [NC,L]
-    RewriteRule    ^chat/?$    chat.php    [NC,L]
-    RewriteRule    ^chat-doctor/?$    chat-doctor.php    [NC,L]
-    RewriteRule    ^add-prescription/?$    add-prescription.php    [NC,L]
-    RewriteRule    ^edit-prescription/?$    edit-prescription.php    [NC,L]
-    RewriteRule    ^add-billing/?$    add-billing.php    [NC,L]
-    RewriteRule    ^edit-billing/?$    edit-billing.php    [NC,L]
-    RewriteRule    ^checkout/?$    checkout.php    [NC,L]
-    RewriteRule    ^booking-success/?$    booking-success.php    [NC,L]
-    RewriteRule    ^calendar/?$    calendar.php    [NC,L]
-    RewriteRule    ^search/?$    search.php    [NC,L]
-    RewriteRule    ^privacy-policy/?$    privacy-policy.php    [NC,L]
-    RewriteRule    ^term-condition/?$    term-condition.php    [NC,L]
-    
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L,QSA]
 </IfModule>
+
+# Error Documents
+ErrorDocument 400 /doccure/errors/400.php
+ErrorDocument 401 /doccure/errors/401.php
+ErrorDocument 403 /doccure/errors/403.php
+ErrorDocument 404 /doccure/errors/404.php
+ErrorDocument 500 /doccure/errors/500.php
+ErrorDocument 502 /doccure/errors/502.php
+ErrorDocument 503 /doccure/errors/503.php
+
+# Security Headers
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # XSS Protection
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Referrer Policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Content Security Policy (adjust as needed)
+    Header always set Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval' https:; img-src 'self' data: https:; font-src 'self' data: https:;"
+    
+    # Remove server signature
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+# Disable Directory Browsing
+Options -Indexes
+
+# Default Document
+DirectoryIndex index.php index.html
+
+# File Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    
+    # Fonts
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    
+    # HTML
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# PHP Settings
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log /path/to/doccure/logs/php_errors.log
+</IfModule>
+
+# Protect sensitive directories
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect configuration files
+<FilesMatch "\.(env|ini|log|sh|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow access to assets
+<FilesMatch "\.(jpg|jpeg|png|gif|svg|css|js|woff|woff2|ttf|eot|ico)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Prevent access to backup files
+<FilesMatch "\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|swp)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# UTF-8 Encoding
+AddDefaultCharset UTF-8
+
+# MIME Types
+<IfModule mod_mime.c>
+    AddType application/javascript js
+    AddType text/css css
+    AddType image/svg+xml svg svgz
+    AddType application/font-woff woff
+    AddType application/font-woff2 woff2
+</IfModule>
+
+# Prevent hotlinking (uncomment if needed)
+# RewriteCond %{HTTP_REFERER} !^$
+# RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?yourdomain.com [NC]
+# RewriteRule \.(jpg|jpeg|png|gif)$ - [F]
