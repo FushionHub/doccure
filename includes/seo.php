@@ -1,6 +1,6 @@
 <?php
 // SEO Helper Functions and Meta Tags Management
-require_once __DIR__ . '/config.php';
+
 
 /**
  * Generate SEO meta tags
