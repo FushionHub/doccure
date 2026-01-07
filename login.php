@@ -147,8 +147,11 @@ $page_title = "Login";
                                             <label class="focus-label">Email</label>
                                         </div>
                                         <div class="form-group form-focus">
-                                            <input type="password" name="password" class="form-control floating" required>
+                                            <input type="password" name="password" class="form-control floating" id="password-input" required style="padding-right: 40px;">
                                             <label class="focus-label">Password</label>
+                                            <button type="button" class="btn-toggle-password" aria-label="Show password" onclick="togglePassword('password-input', this)" style="position: absolute; right: 10px; top: 12px; background: none; border: none; cursor: pointer; color: #666; z-index: 10;">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
                                         </div>
                                         <div class="text-right">
                                             <a class="forgot-link" href="<?= APP_URL ?>/forgot-password.php">Forgot Password?</a>
@@ -209,6 +212,7 @@ $page_title = "Login";
     
     <!-- Custom JS -->
     <script src="<?= asset('assets/js/script.js') ?>"></script>
+    <script src="<?= asset('assets/js/palette.js') ?>"></script>
     
 </body>
 </html>
